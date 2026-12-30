@@ -1,0 +1,64 @@
+### 1. Create a valid expense (Expect 201 Created, reimbursed = false)
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+  "title": "Team Lunch",
+  "category": "Food",
+  "amount": 48.50
+}
+
+### 2. Create an expense omitting optional category (Expect 201 Created, category = null)
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+  "title": "Parking Garage",
+  "amount": 15.00
+}
+
+### 3. Validation failure: blank title and invalid amount (Expect 400 Bad Request)
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "amount": 0.00
+}
+
+### 4. Get all expenses (Expect 200 OK)
+GET http://localhost:8080/api/expenses
+
+### 5. Filter by reimbursed=false (Expect 200 OK)
+GET http://localhost:8080/api/expenses?reimbursed=false
+
+### 6. Get expense by ID (Expect 200 OK)
+GET http://localhost:8080/api/expenses/1
+
+### 7. Get non-existent expense (Expect 404 Not Found)
+GET http://localhost:8080/api/expenses/999
+
+### 8. Partial PATCH update: mark reimbursed=true only (Expect 200 OK; title, category, amount unchanged)
+PATCH http://localhost:8080/api/expenses/1
+Content-Type: application/json
+
+{
+  "reimbursed": true
+}
+
+### 9. Filter by reimbursed=true (Expect 200 OK)
+GET http://localhost:8080/api/expenses?reimbursed=true
+
+### 10. PATCH on non-existent ID (Expect 404 Not Found, NOT 500)
+PATCH http://localhost:8080/api/expenses/999
+Content-Type: application/json
+
+{
+  "reimbursed": true
+}
+
+### 11. Delete expense by ID (Expect 204 No Content)
+DELETE http://localhost:8080/api/expenses/1
+
+### 12. Delete non-existent expense (Expect 404 Not Found)
+DELETE http://localhost:8080/api/expenses/999

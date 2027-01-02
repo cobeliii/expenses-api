@@ -20,6 +20,16 @@ A RESTful API for tracking and managing personal or team expenses. It supports c
 - **PostgreSQL** (relational database)
 - **Maven** (build & dependency management)
 
+## Running tests
+
+Run `mvn test` with Java 21. Maven starts Mockito as a Java agent, avoiding
+dynamic agent loading warnings. IntelliJ's direct JUnit runner does not use
+Maven Surefire's JVM options: either run tests through Maven, or add
+`-javaagent:/path/to/mockito-core-5.14.2.jar` to the JUnit run configuration's
+VM options, using the Mockito jar resolved in your local Maven repository.
+Update the path if the Mockito version changes. The JVM may still report a
+class-data-sharing warning when Mockito appends to the bootstrap classpath.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
